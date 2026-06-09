@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Kioscos Olímpica · IT Globers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', Arial, sans-serif; background: #EFE9F7; padding: 32px 16px; color: #2D1A4A; -webkit-font-smoothing: antialiased; }
+  .itg-dash { max-width: 1180px; margin: 0 auto; box-shadow: 0 12px 40px rgba(73,42,119,0.12); border-radius: 18px; }
+  .itg-header { background: #492A77; padding: 30px 36px 26px; border-radius: 18px 18px 0 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .itg-header-left { display: flex; align-items: center; gap: 18px; }
+  .itg-logo-block { display: flex; flex-direction: column; }
+  .itg-logo-text { color: #fff; font-size: 24px; font-weight: 700; letter-spacing: 0.3px; line-height: 1.1; }
+  .itg-logo-text span { color: #F5821F; }
+  .itg-logo-sub { color: #C9A8FF; font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-top: 3px; }
+  .itg-divider-v { width: 1.5px; height: 42px; background: rgba(255,255,255,0.25); }
+  .itg-client-block { display: flex; flex-direction: column; }
+  .itg-client-label { color: #C9A8FF; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+  .itg-client-name { color: #fff; font-size: 18px; font-weight: 600; margin-top: 3px; }
+  .itg-header-right { text-align: right; }
+  .itg-header-badge { display: inline-block; background: #F5821F; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 16px; border-radius: 20px; letter-spacing: 0.4px; }
+  .itg-header-date { color: rgba(255,255,255,0.6); font-size: 11px; margin-top: 8px; }
+  .itg-body { background: #F7F4FC; padding: 26px 32px 34px; border-radius: 0 0 18px 18px; border: 1.5px solid #E5DCF5; border-top: none; }
+  .itg-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  .itg-stat { background: #fff; border-radius: 12px; border: 1px solid #E5DCF5; padding: 16px 20px; }
+  .itg-stat-label { font-size: 11px; color: #7B6B99; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 5px; }
+  .itg-stat-val { font-size: 28px; font-weight: 700; color: #492A77; line-height: 1.1; }
+  .itg-stat-val small { font-size: 14px; font-weight: 500; color: #A090C0; }
+  .itg-stat-sub { font-size: 11px; color: #A090C0; margin-top: 3px; }
+  .itg-effort-note { background: #FFF4E8; border: 1px solid #FAD9B8; border-radius: 10px; padding: 11px 16px; font-size: 12px; color: #8A5A1A; margin-bottom: 16px; display: flex; gap: 9px; align-items: flex-start; }
+  .itg-effort-note i { color: #F5821F; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .itg-hint { background: #F0E8FF; border: 1px solid #D9C7F5; border-radius: 10px; padding: 11px 16px; font-size: 12px; color: #5A3A8A; margin-bottom: 24px; display: flex; gap: 9px; align-items: center; }
+  .itg-hint i { color: #6D00CC; font-size: 16px; flex-shrink: 0; }
+  .itg-section-title { font-size: 12px; font-weight: 700; color: #492A77; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .itg-section-title::after { content: ""; flex: 1; height: 1px; background: #E5DCF5; }
+  .itg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .itg-card { background: #fff; border-radius: 13px; border: 1px solid #E5DCF5; padding: 17px 17px 15px; position: relative; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s, opacity 0.2s; display: flex; flex-direction: column; }
+  .itg-card:hover { border-color: #6D00CC; box-shadow: 0 6px 18px rgba(109,0,204,0.10); }
+  .itg-card-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .itg-card-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; margin-bottom: 11px; }
+  .itg-card-icon i { font-size: 18px; }
+  .itg-card-name { font-size: 13px; font-weight: 600; color: #2D1A4A; line-height: 1.35; margin-bottom: 5px; padding-right: 44px; }
+  .itg-card-detail { font-size: 11px; color: #8579A0; line-height: 1.45; margin-bottom: 12px; flex: 1; }
+  .itg-card-meta { display: flex; align-items: flex-end; justify-content: space-between; }
+  .itg-days-val { font-size: 30px; font-weight: 700; color: #492A77; line-height: 1; }
+  .itg-days-label { font-size: 10px; color: #A090C0; font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .itg-hrs-badge { background: #F0E8FF; color: #6D00CC; font-size: 10.5px; font-weight: 600; border-radius: 7px; padding: 4px 9px; }
+  .itg-bar-wrap { margin-top: 10px; background: #F0E8FF; border-radius: 4px; height: 5px; }
+  .itg-bar { height: 5px; border-radius: 4px; background: linear-gradient(90deg, #492A77, #6D00CC); }
+  .a1 { background: #492A77; } .a2 { background: #6D00CC; } .a3 { background: #F5821F; } .a4 { background: #7E3FF2; } .a5 { background: #B060FF; }
+  .i1 { background: #F0E8FF; } .i1 i { color: #6D00CC; }
+  .i2 { background: #FFF1E6; } .i2 i { color: #F5821F; }
+  .i3 { background: #EDE8FF; } .i3 i { color: #492A77; }
+
+  /* Switch */
+  .sw { position: absolute; top: 14px; right: 14px; display: inline-block; width: 38px; height: 22px; cursor: pointer; z-index: 3; }
+  .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .sw-track { position: absolute; inset: 0; background: #6D00CC; border-radius: 22px; transition: background 0.2s; }
+  .sw-track::before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
+  .sw input:checked + .sw-track::before { transform: translateX(16px); }
+  .sw input:not(:checked) + .sw-track { background: #D3D1C7; }
+  .sw input:focus-visible + .sw-track { box-shadow: 0 0 0 3px rgba(109,0,204,0.3); }
+  .itg-card.off { opacity: 0.55; background: #FAF8FD; }
+  .itg-card.off .itg-card-icon { filter: grayscale(1); }
+  .itg-card.off .itg-days-val, .itg-card.off .itg-hrs-badge { color: #A89BC2; }
+  .itg-card.off .itg-bar { background: #C9BCE3; }
+  .itg-card.off .itg-card-accent { background: #C9BCE3 !important; }
+  .off-tag { display: none; position: absolute; top: 44px; right: 14px; background: #F1EFE8; color: #888780; font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 5px; padding: 2px 6px; }
+  .itg-card.off .off-tag { display: inline-block; }
+
+  /* Cronograma */
+  .cron-wrap { margin-top: 32px; }
+  .cron-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cron-chip { background: #fff; border: 1px solid #E5DCF5; border-radius: 9px; padding: 9px 14px; transition: border-color 0.2s; }
+  .cron-chip.live { border-color: #C9A8FF; }
+  .cron-chip-l { font-size: 10px; color: #A090C0; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  .cron-chip-v { font-size: 14px; color: #492A77; font-weight: 700; margin-top: 2px; }
+  .gantt { background: #fff; border: 1px solid #E5DCF5; border-radius: 13px; padding: 18px 18px 14px; overflow-x: auto; }
+  .gantt-inner { min-width: 760px; }
+  .grow { display: grid; align-items: center; }
+  .gantt-axis .gx { text-align: center; padding: 0 2px 10px; border-left: 1px dashed #EDE6F8; }
+  .gantt-axis .gx:first-child { border-left: none; }
+  .gx-num { font-size: 11px; font-weight: 700; color: #492A77; }
+  .gx-date { font-size: 8.5px; color: #A090C0; margin-top: 1px; line-height: 1.2; }
+  .glabel { font-size: 11.5px; font-weight: 600; color: #2D1A4A; padding-right: 12px; display: flex; align-items: center; gap: 7px; }
+  .gdot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+  .gantt-row { min-height: 38px; border-top: 1px solid #F2ECFA; }
+  .gtrack { grid-column: 2 / -1; display: grid; align-items: center; height: 100%; padding: 6px 0; }
+  .gbar { height: 22px; border-radius: 6px; display: flex; align-items: center; padding: 0 9px; color: #fff; font-size: 9.5px; font-weight: 600; white-space: nowrap; overflow: hidden; transition: all 0.25s ease; }
+  .ghol-row { min-height: 30px; border-top: 1px solid #F2ECFA; }
+  .ghol { grid-column: 2 / -1; display: grid; align-items: center; }
+  .ghol-cell { text-align: center; padding: 0 1px; }
+  .ghol-chip { display: inline-block; background: #FFF1E6; color: #C2691A; font-size: 7.5px; font-weight: 700; border-radius: 5px; padding: 2px 4px; line-height: 1.25; border: 1px solid #FAD9B8; }
+  .cron-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid #E5DCF5; }
+  .cron-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #7B6B99; transition: opacity 0.2s; }
+  .cron-legend-item.dim { opacity: 0.3; }
+  .cron-legend-item .gdot { width: 11px; height: 11px; }
+
+  .itg-footer { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1px solid #E5DCF5; flex-wrap: wrap; gap: 10px; }
+  .itg-footer-note { font-size: 10.5px; color: #A090C0; max-width: 70%; }
+  .itg-footer-logo { font-size: 10px; color: #492A77; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .itg-footer-logo span { color: #F5821F; }
+  @media (max-width: 640px) { .itg-summary { grid-template-columns: 1fr; } .itg-header { flex-direction: column; align-items: flex-start; } .itg-header-right { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="itg-dash">
+  <div class="itg-header">
+    <div class="itg-header-left">
+      <div class="itg-logo-block">
+        <span class="itg-logo-text">ITGlobers</span>
+        <span class="itg-logo-sub">The Real IT Lovers</span>
+      </div>
+      <div class="itg-divider-v"></div>
+      <div class="itg-client-block">
+        <span class="itg-client-label">Proyecto</span>
+        <span class="itg-client-name">Kioscos Olímpica</span>
+      </div>
+    </div>
+    <div class="itg-header-right">
+      <span class="itg-header-badge">Plan de trabajo · Octubre</span>
+      <div class="itg-header-date">Base de cálculo: 1 día hábil = 8 horas de trabajo</div>
+    </div>
+  </div>
+
+  <div class="itg-body">
+    <div class="itg-summary">
+      <div class="itg-stat"><div class="itg-stat-label">Módulos activos</div><div class="itg-stat-val" id="st-mods">22</div><div class="itg-stat-sub">de 22 épicas</div></div>
+      <div class="itg-stat"><div class="itg-stat-label">Total horas</div><div class="itg-stat-val"><span id="st-hours">796</span><small> h</small></div><div class="itg-stat-sub">estimadas en el alcance</div></div>
+      <div class="itg-stat"><div class="itg-stat-label">Total días hábiles</div><div class="itg-stat-val"><span id="st-days">99.5</span><small> d</small></div><div class="itg-stat-sub">esfuerzo total del equipo</div></div>
+    </div>
+
+    <div class="itg-effort-note">
+      <i class="ti ti-info-circle" aria-hidden="true"></i>
+      <span>Las horas y días hábiles representan el <strong>esfuerzo total acumulado del equipo</strong> (sumatoria del trabajo de todos los roles), no la duración en días calendario del proyecto. Al distribuir el trabajo entre los integrantes del equipo, la duración en calendario es considerablemente menor.</span>
+    </div>
+
+    <div class="itg-hint">
+      <i class="ti ti-toggle-right" aria-hidden="true"></i>
+      <span>Usa el <strong>interruptor</strong> de cada tarjeta para incluir o excluir un módulo del alcance. El cronograma inferior se recalcula automáticamente.</span>
+    </div>
+
+    <div class="itg-section-title">Módulos funcionales &amp; duración estimada</div>
+    <div class="itg-grid" id="cards-container"></div>
+
+    <div class="cron-wrap">
+      <div class="itg-section-title">Cronograma de trabajo · sprints de 2 semanas</div>
+      <div class="cron-meta">
+        <div class="cron-chip"><div class="cron-chip-l">Inicio</div><div class="cron-chip-v">Mar 16 jun 2026</div></div>
+        <div class="cron-chip live"><div class="cron-chip-l">Fin estimado</div><div class="cron-chip-v" id="ch-end">Vie 25 dic 2026</div></div>
+        <div class="cron-chip live"><div class="cron-chip-l">Duración</div><div class="cron-chip-v" id="ch-weeks">~27 semanas</div></div>
+        <div class="cron-chip live"><div class="cron-chip-l">Sprints</div><div class="cron-chip-v" id="ch-sprints">14 × 2 semanas</div></div>
+        <div class="cron-chip live"><div class="cron-chip-l">Días hábiles</div><div class="cron-chip-v" id="ch-biz">129 hábiles</div></div>
+      </div>
+
+      <div class="gantt">
+        <div class="gantt-inner">
+          <div class="grow gantt-axis" id="gantt-axis"></div>
+          <div id="gantt-phases"></div>
+          <div class="gantt-row ghol-row grow" id="gantt-holrow">
+            <div class="glabel"><i class="ti ti-calendar-off" style="font-size:14px;color:#F5821F" aria-hidden="true"></i>Festivos Colombia</div>
+            <div class="ghol" id="gantt-holidays"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cron-legend" id="cron-legend"></div>
+    </div>
+
+    <div class="itg-footer">
+      <span class="itg-footer-note">* Cronograma basado en los parámetros del plan de trabajo (14 sprints / 22 semanas de desarrollo con los 22 módulos activos). La asignación de fases a sprints es una estimación de planeación que se recalcula proporcionalmente al excluir módulos; las fechas de festivos corresponden al calendario oficial de Colombia 2026.</span>
+      <span class="itg-footer-logo">ITGlobers<span>.</span> 2025</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const modules = [
+  { name:"Gestión UX UI", detail:"Ajustes de consistencia visual de la UI y sesiones de presentación con el cliente (fase 1 y 2).", hours:16, phase:"design", icon:"ti-palette", accent:"a1", iconCls:"i1" },
+  { name:"Materialización (Diseño UX)", detail:"Diseño de los flujos y pantallas: autenticación/sesión, PDP, carrito y regionalización, componentes Home/PLP/PDP, WebViews y flujo de pago.", hours:64, phase:"design", icon:"ti-layers-subtract", accent:"a2", iconCls:"i1" },
+  { name:"Configuraciones", detail:"Setup base del framework móvil ITG (Constructor) y desarrollo del UI Kit de componentes commons.", hours:52, phase:"config", icon:"ti-settings", accent:"a4", iconCls:"i3" },
+  { name:"Login punto de venta kioscos", detail:"Maquetación y lógica de autenticación de negocio para el asesor del kiosco.", hours:45, phase:"dev", icon:"ti-lock", accent:"a1", iconCls:"i1" },
+  { name:"Home", detail:"Header, carrusel de banners, categorías, ofertas, tab bar y menú de categorías.", hours:32, phase:"dev", icon:"ti-home", accent:"a5", iconCls:"i1" },
+  { name:"Selección de Tienda", detail:"Barra de dirección y selección de tienda activa para precios y catálogo.", hours:16, phase:"dev", icon:"ti-map-pin", accent:"a3", iconCls:"i2" },
+  { name:"Footer / WebViews", detail:"Visualización encapsulada de contenidos legales, soporte y secciones informativas.", hours:63, phase:"dev", icon:"ti-layout-bottombar", accent:"a2", iconCls:"i1" },
+  { name:"Gestión de sesión por inactividad", detail:"Cierre automático y manual de sesión con limpieza del orderForm.", hours:18, phase:"dev", icon:"ti-clock-pause", accent:"a4", iconCls:"i3" },
+  { name:"Vitrina por Hora", detail:"Vitrina promocional con vigencia y temporizador regresivo en el Home.", hours:36, phase:"dev", icon:"ti-clock-bolt", accent:"a1", iconCls:"i1" },
+  { name:"Filtrado Catálogo", detail:"Filtrado de catálogo Almacén vs Marketplace (excluye Supermercado).", hours:27, phase:"dev", icon:"ti-filter", accent:"a5", iconCls:"i1" },
+  { name:"Search & PLP (VTEX Search)", detail:"Buscador con autocompletado, listado de productos, filtros y comparador.", hours:14, phase:"dev", icon:"ti-search", accent:"a3", iconCls:"i2" },
+  { name:"Login de usuario final", detail:"Captura de correo del cliente y flujo de regionalización para seteo de dirección.", hours:54, phase:"dev", icon:"ti-user-check", accent:"a2", iconCls:"i1" },
+  { name:"Card de producto", detail:"Identificación del seller y flags con contenido enriquecido en la card.", hours:63, phase:"dev", icon:"ti-package", accent:"a4", iconCls:"i3" },
+  { name:"PDP – Detalle de producto", detail:"Página de detalle del producto y módulo de garantía extendida.", hours:60, phase:"dev", icon:"ti-zoom-in", accent:"a1", iconCls:"i1" },
+  { name:"Cart & OrderForm Logic", detail:"Lógica del carrito: unidades, totales, promociones, sellers y errores.", hours:40, phase:"dev", icon:"ti-shopping-cart", accent:"a2", iconCls:"i1" },
+  { name:"Upselling – Último Antojo", detail:"Modal de recomendación antes de finalizar la compra.", hours:24, phase:"dev", icon:"ti-star", accent:"a3", iconCls:"i2" },
+  { name:"Checkout Metadata & QR", detail:"Generación de QR para pago y metadata asociada al checkout.", hours:24, phase:"int", icon:"ti-qrcode", accent:"a5", iconCls:"i1" },
+  { name:"Tracking & Custom Data", detail:"Implementación de customData en el orderForm de VTEX.", hours:16, phase:"int", icon:"ti-chart-dots", accent:"a4", iconCls:"i3" },
+  { name:"Lógica AddToCart & UpdateCart", detail:"Agregar y actualizar cantidades de productos desde PLP y PDP.", hours:12, phase:"int", icon:"ti-plus", accent:"a1", iconCls:"i1" },
+  { name:"Checkout", detail:"Selección de forma de pago (QR o WebView) y checkout vía WebView.", hours:55, phase:"dev", icon:"ti-credit-card", accent:"a2", iconCls:"i1" },
+  { name:"Analíticas Appsflyer", detail:"Integración de analítica y medición de eventos con Appsflyer.", hours:45, phase:"int", icon:"ti-chart-bar", accent:"a3", iconCls:"i2" },
+  { name:"Generación versión APK", detail:"Compilación y generación del paquete APK de la aplicación.", hours:20, phase:"int", icon:"ti-device-mobile", accent:"a4", iconCls:"i3" }
+];
+
+const enabled = modules.map(() => true);
+
+// Fixed sprint calendar blocks (start Tue 16 jun 2026, 2-week blocks)
+const SPRINTS = [
+  {n:1,  d:"16–26 jun",   end:"Vie 26 jun 2026", biz:9,  hol:[]},
+  {n:2,  d:"29 jun–10 jul",end:"Vie 10 jul 2026", biz:9,  hol:["29 jun · San Pedro y San Pablo"]},
+  {n:3,  d:"13–24 jul",   end:"Vie 24 jul 2026", biz:8,  hol:["13 jul · V. Chiquinquirá","20 jul · Independencia"]},
+  {n:4,  d:"27 jul–7 ago",end:"Vie 7 ago 2026",  biz:9,  hol:["7 ago · Batalla de Boyacá"]},
+  {n:5,  d:"10–21 ago",   end:"Vie 21 ago 2026", biz:9,  hol:["17 ago · Asunción"]},
+  {n:6,  d:"24 ago–4 sep",end:"Vie 4 sep 2026",  biz:10, hol:[]},
+  {n:7,  d:"7–18 sep",    end:"Vie 18 sep 2026", biz:10, hol:[]},
+  {n:8,  d:"21 sep–2 oct",end:"Vie 2 oct 2026",  biz:10, hol:[]},
+  {n:9,  d:"5–16 oct",    end:"Vie 16 oct 2026", biz:9,  hol:["12 oct · Día de la Raza"]},
+  {n:10, d:"19–30 oct",   end:"Vie 30 oct 2026", biz:10, hol:[]},
+  {n:11, d:"2–13 nov",    end:"Vie 13 nov 2026", biz:8,  hol:["2 nov · Todos los Santos","11 nov · Indep. Cartagena"]},
+  {n:12, d:"16–27 nov",   end:"Vie 27 nov 2026", biz:10, hol:[]},
+  {n:13, d:"30 nov–11 dic",end:"Vie 11 dic 2026",biz:9,  hol:["8 dic · Inmaculada"]},
+  {n:14, d:"14–25 dic",   end:"Vie 25 dic 2026", biz:9,  hol:["25 dic · Navidad"]}
+];
+
+const PHASE_DEFS = [
+  { key:"design", name:"Diseño UX/UI",            color:"#6D00CC", label:"Materialización + Gestión UX",            base:80,  baseSprints:2, cap:80 },
+  { key:"config", name:"Configuración base",      color:"#492A77", label:"Setup + UI Kit",                          base:52,  baseSprints:3, cap:120 },
+  { key:"dev",    name:"Desarrollo funcional",    color:"#7E3FF2", label:"Home · Login · PLP/PDP · Carrito · Checkout", base:547, baseSprints:8, cap:120 },
+  { key:"int",    name:"Integraciones & analítica",color:"#F5821F", label:"Tracking · QR · Appsflyer · APK",         base:117, baseSprints:3, cap:120 }
+];
+
+function phaseHours(key){
+  return modules.reduce((s,m,i)=> s + (enabled[i] && m.phase===key ? m.hours : 0), 0);
+}
+function dur(hrs, base, baseSprints){
+  if(hrs<=0) return 0;
+  return Math.max(1, Math.round(baseSprints * hrs / base));
+}
+
+function computeLayout(){
+  const dS = dur(phaseHours("design"), 80, 2);
+  const cS = dur(phaseHours("config"), 52, 3);
+  const vS = dur(phaseHours("dev"),    547,8);
+  const iS = dur(phaseHours("int"),    117,3);
+
+  const layout = {};
+  if(dS>0) layout.design = {s:1, e:dS};
+
+  let cursor = Math.max(1, dS || 1);   // front team starts after initial design (overlap)
+  if(cS>0){ layout.config = {s:cursor, e:cursor+cS-1}; cursor = layout.config.e; }
+  if(vS>0){ const s = (cS>0)?cursor:Math.max(1,dS||1); layout.dev = {s:s, e:s+vS-1}; cursor = layout.dev.e; }
+  if(iS>0){ const s = (vS>0||cS>0)?cursor:Math.max(1,dS||1); layout.int = {s:s, e:s+iS-1}; cursor = layout.int.e; }
+
+  const lastDev = layout.int ? layout.int.e : (layout.dev ? layout.dev.e : (layout.config ? layout.config.e : (dS||0)));
+  let total = Math.max(lastDev, dS||0, 1);
+  if(lastDev>0){
+    layout.qa = {s:Math.max(1,lastDev-1), e:lastDev+1};
+    total = Math.max(total, layout.qa.e);
+  }
+  total = Math.min(total, SPRINTS.length);
+  return {layout, total};
+}
+
+const monthsOrder = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+function render(){
+  // stats
+  const activeCount = enabled.filter(Boolean).length;
+  const totalHours = modules.reduce((s,m,i)=> s + (enabled[i]?m.hours:0), 0);
+  document.getElementById('st-mods').textContent = activeCount;
+  document.getElementById('st-hours').textContent = totalHours;
+  document.getElementById('st-days').textContent = (totalHours/8).toFixed(1);
+
+  const {layout, total} = computeLayout();
+  const shown = SPRINTS.slice(0, total);
+  const T = Math.max(total, 1);
+  const gcols = `168px repeat(${T}, minmax(0,1fr))`;
+  const tcols = `repeat(${T}, minmax(0,1fr))`;
+
+  // meta chips
+  const biz = shown.reduce((s,sp)=> s+sp.biz, 0);
+  const endLabel = shown.length ? shown[shown.length-1].end : "—";
+  const weeks = Math.round(total*2);
+  document.getElementById('ch-end').textContent = endLabel;
+  document.getElementById('ch-weeks').textContent = "~"+weeks+" semanas";
+  document.getElementById('ch-sprints').textContent = total+" × 2 semanas";
+  document.getElementById('ch-biz').textContent = biz+" hábiles";
+
+  // axis
+  const axis = document.getElementById('gantt-axis');
+  axis.style.gridTemplateColumns = gcols;
+  axis.innerHTML = '<div></div>' + shown.map(s =>
+    `<div class="gx"><div class="gx-num">S${s.n}</div><div class="gx-date">${s.d}</div></div>`).join('');
+
+  // phases
+  const phasesEl = document.getElementById('gantt-phases');
+  phasesEl.innerHTML = '';
+  const order = ["design","config","dev","int","qa"];
+  const qaDef = { key:"qa", name:"QA & estabilización", color:"#B060FF", label:"Pruebas · regresión · cierre" };
+  const defByKey = {}; PHASE_DEFS.forEach(p=>defByKey[p.key]=p); defByKey.qa = qaDef;
+
+  order.forEach(key=>{
+    const def = defByKey[key];
+    const seg = layout[key];
+    const row = document.createElement('div');
+    row.className = 'gantt-row grow';
+    row.style.gridTemplateColumns = gcols;
+    let bar = '';
+    if(seg){
+      const span = seg.e - seg.s + 1;
+      bar = `<div class="gbar" style="grid-column:${seg.s} / span ${span}; background:${def.color}">${def.label}</div>`;
+    }
+    row.innerHTML = `
+      <div class="glabel"><span class="gdot" style="background:${seg?def.color:'#D3D1C7'}"></span>${def.name}</div>
+      <div class="gtrack" style="grid-template-columns:${tcols}">${bar}</div>`;
+    phasesEl.appendChild(row);
+  });
+
+  // holidays
+  const holRow = document.getElementById('gantt-holrow');
+  holRow.style.gridTemplateColumns = gcols;
+  const holEl = document.getElementById('gantt-holidays');
+  holEl.style.gridTemplateColumns = tcols;
+  holEl.innerHTML = shown.map(s => {
+    if(!s.hol.length) return '<div class="ghol-cell"></div>';
+    return `<div class="ghol-cell">${s.hol.map(h=>`<div class="ghol-chip">${h}</div>`).join('')}</div>`;
+  }).join('');
+
+  // legend
+  const legend = document.getElementById('cron-legend');
+  legend.innerHTML = order.map(key=>{
+    const def = defByKey[key];
+    const dim = layout[key] ? '' : ' dim';
+    return `<div class="cron-legend-item${dim}"><span class="gdot" style="background:${def.color}"></span>${def.name}</div>`;
+  }).join('');
+}
+
+// build cards once
+const container = document.getElementById('cards-container');
+const maxH = Math.max(...modules.map(m => m.hours));
+modules.forEach((m,i) => {
+  const days = (m.hours/8).toFixed(1);
+  const pct = Math.round((m.hours/maxH)*100);
+  const card = document.createElement('div');
+  card.className = 'itg-card';
+  card.id = 'card-'+i;
+  card.innerHTML = `
+    <label class="sw"><input type="checkbox" checked data-idx="${i}" aria-label="Incluir ${m.name}"><span class="sw-track"></span></label>
+    <span class="off-tag">Excluido</span>
+    <div class="itg-card-accent ${m.accent}"></div>
+    <div class="itg-card-icon ${m.iconCls}"><i class="ti ${m.icon}" aria-hidden="true"></i></div>
+    <div class="itg-card-name">${m.name}</div>
+    <div class="itg-card-detail">${m.detail}</div>
+    <div class="itg-card-meta">
+      <div><div class="itg-days-label">días hábiles</div><div class="itg-days-val">${days}</div></div>
+      <div class="itg-hrs-badge">${m.hours}h</div>
+    </div>
+    <div class="itg-bar-wrap"><div class="itg-bar" style="width:${pct}%"></div></div>`;
+  container.appendChild(card);
+});
+
+container.addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox]');
+  if(!cb) return;
+  const i = +cb.dataset.idx;
+  enabled[i] = cb.checked;
+  document.getElementById('card-'+i).classList.toggle('off', !cb.checked);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
